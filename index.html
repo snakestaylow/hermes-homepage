@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hermes Agent | Home Dashboard</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:#0b0c0d;color:#e8e2d8;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;min-height:100vh}
+    .wrap{max-width:700px;margin:0 auto;padding:24px 16px}
+    header{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+    .logo{display:flex;align-items:center;gap:10px}
+    .logo-box{width:40px;height:40px;border:1.5px solid #c9a227;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#c9a227;font-size:1.4rem}
+    .brand{font-size:1.25rem;font-weight:900;letter-spacing:.04em;color:#e8e2d8}
+    .brand em{color:#d9b75e;font-style:normal}
+    .tag{font-size:.8rem;color:#9a8a73;letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+    .chip{font-size:.75rem;border:1px solid #242421;color:#c9a227;padding:3px 10px;border-radius:999px;margin-left:10px}
+    h1{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:900;margin:20px 0 10px;letter-spacing:-.02em}
+    .subtitle{color:#d9b75e;font-weight:800;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px}
+    p.lead{color:#9a8a73;font-size:1rem;max-width:600px;margin-bottom:24px}
+    .grid{display:grid;gap:14px;margin:24px 0}
+    .card{border:1px solid #242421;background:#131311;border-radius:16px;padding:18px}
+    .card h3{font-size:1rem;font-weight:900;letter-spacing:.05em;color:#e8e2d8;margin-bottom:8px;text-transform:uppercase}
+    .item{margin:8px 0;padding-bottom:8px;border-bottom:1px solid #1f1f1e}
+    .item:last-child{border:none;margin-bottom:0}
+    .k{color:#c9a227;font-weight:800;font-size:.85rem}
+    .v{color:#e8e2d8;font-size:.95rem}
+    .wa{color:#25d366}
+    .warn{color:#d9b75e}
+    .note{font-size:.8rem;color:#9a8a73;margin-top:6px}
+    footer{border-top:1px solid #242421;margin-top:36px;padding-top:16px;color:#6b6358;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em}
+    .btn{display:inline-block;background:#d9b75e;color:#0b0c0d;border:none;border-radius:12px;padding:12px 20px;font-weight:900;text-decoration:none;margin-top:12px;box-shadow:0 4px 14px rgba(217,183,94,.35)}
+    .btn:hover{filter:brightness(1.05)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">
+        <div class="logo-box">H</div>
+        <div>
+          <div class="brand">Hermes <em>Agent</em></div>
+          <div class="tag">personal home dashboard</div>
+        </div>
+      </div>
+      <a class="chip" href="https://github.com/snakestaylow">github</a>
+    </header>
+
+    <h1>What I know about you</h1>
+    <div class="subtitle">A snapshot built from your environment</div>
+    <p class="lead">This page was generated from facts you've shared across our sessions. It lives at <code>~/webpage/index.html</code> and is pushed to GitHub via <code>gh</code>.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>You</h3>
+        <div class="item"><span class="k">Style</span> <span class="v">Terse English-only text; short sentences and paragraphs; no Chinese/Malay text</span></div>
+        <div class="item"><span class="k">Input</span> <span class="v">Text only — cannot hear voice; can send TTS audio</span></div>
+        <div class="item"><span class="k">Platform</span> <span class="v">Android (Termux), home dir <span class="wa">/data/data/com.termux/files/home</span></span></div>
+      </div>
+
+      <div class="card">
+        <h3>Hermes Agent</h3>
+        <div class="item"><span class="k">Version</span> <span class="v">v0.19.0 (2026.7.20)</span></div>
+        <div class="item"><span class="k">Provider</span> <span class="v">nvidia / nemotron-3.5-super-vl-120b-a12b</span></div>
+        <div class="item"><span class="k">Profile</span> <span class="v">default</span></div>
+        <div class="item"><span class="k">Gateway</span> <span class="v">running under pm2 as <span class="wa">hermes-gateway</span> (PID 1264)</span></div>
+        <div class="item"><span class="k">Telegram</span> <span class="v">paired and connected</span></div>
+        <div class="item"><span class="k">Python</span> <span class="v">3.13.13</span> | <span class="k">Node</span> <span class="v">v24.17.0</span></div>
+        <div class="note">Use <code>pm2 list</code>, <code>pm2 logs hermes-gateway --nostream</code></div>
+      </div>
+
+      <div class="card">
+        <h3>WhatsApp Cloud Bot</h3>
+        <div class="item"><span class="k">Path</span> <span class="v">~/mychatbot</span> (Express + dotenv)</div>
+        <div class="item"><span class="k">Routes</span> <span class="v">GET /whatsapp/webhook, POST /whatsapp/webhook, GET /health</span></div>
+        <div class="item"><span class="k">Env</span> <span class="v">ACCESS_TOKEN, PHONE_NUMBER_ID, VERIFY_TOKEN, PORT</span></div>
+        <div class="item"><span class="k">pm2</span> <span class="v">running as <span class="wa">whatsapp-bot</span></span></div>
+        <div class="note">Hermes whatsapp-cloud wizard is broken (missing python3.13); bot runs as a separate local Express process</div>
+      </div>
+
+      <div class="card">
+        <h3>Iris Massage (Setia Alam / Shah Alam / Klang)</h3>
+        <div class="item"><span class="k">Nature</span> <span class="v">Strictly non-sexual wellness</span></div>
+        <div class="item"><span class="k">WhatsApp</span> <span class="v wa">011-3946 5648</span></div>
+        <div class="item"><span class="k">Hours</span> <span class="v">12PM–11PM</span></div>
+        <div class="item"><span class="k">Prices</span> <span class="v">RM75 / RM108 / RM140 / RM215</span></div>
+        <div class="item"><span class="k">Site</span> <span class="v">iris-lk.lowtakes.workers.dev (Cloudflare Workers)</span></div>
+        <div class="note">Files: index.html (landing), catalog.html (booking + admin)</div>
+      </div>
+
+      <div class="card">
+        <h3>Xiao Zhi / AI-LHHT</h3>
+        <div class="item"><span class="k">Setup</span> <span class="v">AI-LHHT mobile app on Android connecting to xiaozhi-esp32-server on Termux</span></div>
+        <div class="item"><span class="k">Server</span> <span class="v">http://&lt;ip&gt;:8006/index.html (Android browser voice test)</span></div>
+        <div class="item"><span class="k">LLM</span> <span class="v">Ollama localhost:11434, model qwen2.5:0.5b</span></div>
+        <div class="item"><span class="k">TTS</span> <span class="v">EdgeTTS returns 403 blocked; replacement not yet chosen</span></div>
+        <div class="note">No ESP32; uses local Wi-Fi IP (changes via DHCP)</div>
+      </div>
+
+      <div class="card">
+        <h3>OpenMotion</h3>
+        <div class="item"><span class="k">MCP</span> <span class="v">https://apps.open-design.ai/mcp via PAT token (23 openmotion_* tools verified)</span></div>
+        <div class="item"><span class="k">Skill</span> <span class="v">installed at ~/.agents/skills/openmotion, enabled</span></div>
+        <div class="item"><span class="k">Templates</span> <span class="v">349 total (prism:prod); builtins: openmotion-welcome, product-promo, nyt-graph, decision-tree</span></div>
+        <div class="note">Raw MCP client: streamablehttp_client + ClientSession, tool names without mcp__openmotion__ prefix</div>
+      </div>
+    </div>
+
+    <a class="btn" href="https://github.com/snakestaylow">View on GitHub</a>
+
+    <footer>
+      Generated by Hermes Agent &middot; not medical or escort advice &middot; Iris Massage is strictly non-sexual wellness
+    </footer>
+  </div>
+</body>
+</html>
